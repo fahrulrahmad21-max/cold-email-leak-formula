@@ -9,12 +9,21 @@ EXAMPLE = (
     "a week \u2014 fix in 10 minutes?"
 )
 LINE = f"{FORMULA} {EXAMPLE}"
+OUTPUT_PATH = "/output/entry.txt"
+MAX_CHARS = 280
+MAX_WORDS = 39
+
+
+def validate(line: str) -> None:
+    """Keep the formula and example inside the competition gate."""
+    assert 1 <= len(line) <= MAX_CHARS
+    assert len(line.split()) <= MAX_WORDS
+    assert "[Name]" in line and "Example:" in line
 
 
 def main() -> None:
-    assert len(LINE) <= 280
-    assert len(LINE.split()) < 40
-    with open("/output/entry.txt", "w", encoding="utf-8") as entry:
+    validate(LINE)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as entry:
         entry.write(LINE + "\n")
 
 
